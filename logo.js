@@ -4,7 +4,7 @@
    page  = header and login page ('' shows no logo)
    Android install and notifications use icon-192.png and icon-512.png
    (see manifest.webmanifest and sw.js): replace those files to change them. */
-window.GX_LOGO = { icon: '/icon-192.png', touch: '/icon-192.png', page: '' };
+window.GX_LOGO = { icon: '/logo.svg', touch: '/icon-192.png', page: '/logo.svg' };
 
 (function (L) {
   [['icon', L.icon], ['apple-touch-icon', L.touch]].forEach(function (p) {
