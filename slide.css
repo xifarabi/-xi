@@ -1,0 +1,30 @@
+/* ===== Page change (load after style.css) =====
+   Chat and profile slide in over the current page. The page underneath never moves,
+   so nothing on it can be pushed off screen. */
+.ch-page, .pf-page {
+  transform: none; translate: 100% 0; visibility: hidden;
+  transition: translate .3s cubic-bezier(.32,.72,0,1), visibility 0s .3s;
+}
+body.ch-open .ch-page, body.pf-open .pf-page {
+  transform: none; translate: none; visibility: visible;
+  box-shadow: -18px 0 40px rgba(0,0,0,.55);
+  transition: translate .3s cubic-bezier(.32,.72,0,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-page, .pf-page { transition: none !important; }
+}
+
+/* ===== Sign-in buttons: only the tapped one grays and shows a ring ===== */
+html #login #gx2 .auth-btn:disabled { opacity: 1; }
+html #login #gx2 .auth-btn.loading { position: relative; }
+html #login #gx2 .auth-btn.loading > * { opacity: .45; }
+html #login #gx2 .auth-btn.loading::after {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 14px; height: 14px; margin-top: -9px;
+  border: 2px solid #444; border-top-color: #fff; border-radius: 50%; animation: authSpin .7s linear infinite;
+}
+@keyframes authSpin { to { transform: rotate(360deg); } }
+
+/* ===== Blocked page: same size rule as other pages (small and wide in desktop mode) ===== */
+html body .bk { --u: min(.55px, calc(100vw / 728), calc(100dvh / 1376)); }
+/* Help sheet on the blocked page: keep it in the middle, as wide as the page */
+html body .bs .bs-p { margin: 0 auto !important; max-width: 420px; }
