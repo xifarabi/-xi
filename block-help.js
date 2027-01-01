@@ -56,3 +56,42 @@
 })();
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/msg-pop.js' }));
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/ptr.js' }));
+
+/* New password page (built by login.js): "Log out of all other devices" ring under the button. */
+(function () {
+  'use strict';
+  var host = document.getElementById('gxReset');
+  var go = host && host.shadowRoot && host.shadowRoot.querySelector('.go');
+  if (!go || !window.GOYAME_CLIENT) return;
+
+  var style = document.createElement('style');
+  style.textContent = '.others{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:10px;color:#fff;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '.others input{position:absolute;opacity:0;width:1px;height:1px;padding:0}'
+    + '.ring{position:relative;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #8a8a96}'
+    + '.ring:after{content:"";position:absolute;left:4px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .18s}'
+    + '.others input:checked+.ring{border-color:#fff}.others input:checked+.ring:after{transform:scale(1)}'
+    + '.others input:focus-visible+.ring{outline:2px solid #fff;outline-offset:2px}';
+  host.shadowRoot.appendChild(style);
+
+  var label = document.createElement('label');
+  label.className = 'others';
+  label.innerHTML = '<input type="checkbox"><span class="ring" aria-hidden="true"></span><span>Log out of all other devices</span>';
+  go.parentNode.insertBefore(label, go.nextSibling);
+  var tick = label.querySelector('input');
+
+  window.GOYAME_CLIENT().then(function (c) {
+    var update = c.auth.updateUser.bind(c.auth);
+    var saved = null; /* set once the password is saved, so a retry only repeats the log out */
+    c.auth.updateUser = function (attributes, options) {
+      if (!host.isConnected || !attributes || !attributes.password) return update(attributes, options);
+      return (saved ? Promise.resolve(saved) : update(attributes, options)).then(function (r) {
+        if (r.error || !tick.checked) return r;
+        saved = r;
+        return c.auth.signOut({ scope: 'others' }).then(function (out) {
+          if (out.error) return { error: { message: 'Password changed, but other devices were not logged out. Please try again.' } };
+          return r;
+        });
+      });
+    };
+  }).catch(function () {});
+})();
