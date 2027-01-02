@@ -85,3 +85,4 @@ window.GX_LOGO = { icon: '/logo.svg', touch: '/icon-192.png', page: '' };
   }
   if (login) new MutationObserver(addToLogin).observe(login, { childList: true });
 })(window.GX_LOGO);
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/stars.js' }));
