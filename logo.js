@@ -33,6 +33,27 @@ window.GX_LOGO = { icon: '/logo.svg', touch: '/icon-192.png', page: '' };
     return el;
   }
 
+  /* login page logo: each part is drawn as a line, then filled white */
+  function drawn(size) {
+    var el = document.createElement('gx-logo');
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Galaxy');
+    el.style.cssText = 'display:block;flex:none;width:' + size + 'px;height:' + size + 'px';
+    el.innerHTML = '<svg viewBox="0 0 509 512" aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible">'
+      + '<style>.gxd{fill:#fff;stroke:#fff;stroke-width:8;stroke-dasharray:1;animation:gxDraw 3.5s ease-in-out infinite both}'
+      + '@keyframes gxDraw{0%{stroke-dashoffset:1;fill-opacity:0}40%{stroke-dashoffset:0;fill-opacity:0}60%,90%{stroke-dashoffset:0;fill-opacity:1}100%{stroke-dashoffset:0;fill-opacity:0}}'
+      + '@media (prefers-reduced-motion:reduce){.gxd{animation:none}}</style>'
+      + PARTS.map(function (points) {
+        /* the same shapes as PARTS, from percent to the 509 x 512 drawing */
+        var xy = points.split(',').map(function (p) {
+          var n = p.split(' ');
+          return (parseFloat(n[0]) * 5.09).toFixed(1) + ',' + (parseFloat(n[1]) * 5.12).toFixed(1);
+        });
+        return '<polygon class="gxd" pathLength="1" points="' + xy.join(' ') + '"/>';
+      }).join('') + '</svg>';
+    return el;
+  }
+
   /* header: the code logo takes the place of the old name */
   var head = document.querySelector('header .logo');
   if (head) {
@@ -47,7 +68,7 @@ window.GX_LOGO = { icon: '/logo.svg', touch: '/icon-192.png', page: '' };
     var host = document.getElementById('gx2');
     var form = host && host.shadowRoot && host.shadowRoot.querySelector('form');
     if (!form || form.querySelector('gx-logo')) return;
-    var mark = make(72);
+    var mark = drawn(72);
     mark.style.margin = '0 auto 18px';
     form.insertBefore(mark, form.firstChild);
   }
