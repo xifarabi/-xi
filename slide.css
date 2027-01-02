@@ -31,3 +31,10 @@ html body .bs .bs-p { margin: 0 auto !important; max-width: 420px; }
 
 /* settings menu: the pill shape cut off a long name and email on small phones */
 .sp-panel .sp-prof { border-radius: 14px; }
+
+/* loading screens: the logo breathes part by part instead of the round dots */
+.mfl i, .gx-cover i { display: none !important; }
+.mfl::after, .gx-cover::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 509 512'><style>polygon{fill:white;transform-box:fill-box;transform-origin:center;animation:b 2s ease-in-out infinite both}@keyframes b{0%25,100%25{opacity:.25;transform:scale(.85)}50%25{opacity:1;transform:scale(1)}}</style><polygon points='0,512 266,149 385,149 252.5,330.5 385,512 266,512 192.5,412 119,512'/><polygon style='animation-delay:.2s' points='0,149 119,149 179,231 120,311'/><polygon style='animation-delay:.4s' points='415,20 509,133 509,512 415,512'/><polygon style='animation-delay:.6s' points='433,0 509,0 509,90'/></svg>") center / contain no-repeat;
+}
