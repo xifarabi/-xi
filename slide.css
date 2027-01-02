@@ -14,15 +14,20 @@ body.ch-open .ch-page, body.pf-open .pf-page {
   .ch-page, .pf-page { transition: none !important; }
 }
 
-/* ===== Sign-in buttons: only the tapped one grays and shows a ring ===== */
+/* ===== Sign-in buttons: only the tapped one grays and shows the logo loading ===== */
 html #login #gx2 .auth-btn:disabled { opacity: 1; }
 html #login #gx2 .auth-btn.loading { position: relative; }
 html #login #gx2 .auth-btn.loading > * { opacity: .45; }
 html #login #gx2 .auth-btn.loading::after {
-  content: ""; position: absolute; right: 18px; top: 50%; width: 14px; height: 14px; margin-top: -9px;
-  border: 2px solid #444; border-top-color: #fff; border-radius: 50%; animation: authSpin .7s linear infinite;
+  content: ""; position: absolute; right: 16px; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+  background: var(--gx-load) center / contain no-repeat;
 }
-@keyframes authSpin { to { transform: rotate(360deg); } }
+/* sign-in pop-up: the same logo instead of the dots */
+body:not(.in-app) .toast-icon .tb i, body:not(.in-app) .toast-icon .tb::before { display: none; }
+body:not(.in-app) .toast-icon .tb::after {
+  content: ""; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 0; box-shadow: none; opacity: 1;
+  animation: none; rotate: none; transform: none; background: var(--gx-load) center / contain no-repeat;
+}
 
 /* ===== Blocked page: same size rule as other pages (small and wide in desktop mode) ===== */
 html body .bk { --u: min(.55px, calc(100vw / 728), calc(100dvh / 1376)); }
@@ -32,9 +37,11 @@ html body .bs .bs-p { margin: 0 auto !important; max-width: 420px; }
 /* settings menu: the pill shape cut off a long name and email on small phones */
 .sp-panel .sp-prof { border-radius: 14px; }
 
+:root { --gx-load: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 509 512'><style>polygon{fill:white;transform-box:fill-box;transform-origin:center;animation:b 2s ease-in-out infinite both}@keyframes b{0%25,100%25{opacity:.25;transform:scale(.85)}50%25{opacity:1;transform:scale(1)}}</style><polygon points='0,512 266,149 385,149 252.5,330.5 385,512 266,512 192.5,412 119,512'/><polygon style='animation-delay:.2s' points='0,149 119,149 179,231 120,311'/><polygon style='animation-delay:.4s' points='415,20 509,133 509,512 415,512'/><polygon style='animation-delay:.6s' points='433,0 509,0 509,90'/></svg>"); }
+
 /* loading screens: the logo breathes part by part instead of the round dots */
 .mfl i, .gx-cover i { display: none !important; }
 .mfl::after, .gx-cover::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 509 512'><style>polygon{fill:white;transform-box:fill-box;transform-origin:center;animation:b 2s ease-in-out infinite both}@keyframes b{0%25,100%25{opacity:.25;transform:scale(.85)}50%25{opacity:1;transform:scale(1)}}</style><polygon points='0,512 266,149 385,149 252.5,330.5 385,512 266,512 192.5,412 119,512'/><polygon style='animation-delay:.2s' points='0,149 119,149 179,231 120,311'/><polygon style='animation-delay:.4s' points='415,20 509,133 509,512 415,512'/><polygon style='animation-delay:.6s' points='433,0 509,0 509,90'/></svg>") center / contain no-repeat;
+  background: var(--gx-load) center / contain no-repeat;
 }
