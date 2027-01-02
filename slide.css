@@ -45,3 +45,6 @@ html body .bs .bs-p { margin: 0 auto !important; max-width: 420px; }
   content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
   background: var(--gx-load) center / contain no-repeat;
 }
+
+/* sign-in and new password pages: plain black background */
+#login #gx2, html #gxReset { background: #000; }
